@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Analytics - Kyzen MailShield</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <nav class="navbar glass-panel">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Kyzen MailShield</span>
+        </div>
+        <div class="nav-links">
+            <a href="/"><i class="fa-solid fa-house"></i> Scanner</a>
+            <a href="/admin" class="active"><i class="fa-solid fa-chart-pie"></i> Analytics</a>
+            <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="admin-wrapper fade-in">
+            <h2><i class="fa-solid fa-chart-line"></i> Detection Analytics</h2>
+            <p class="subtitle">System performance and scan statistics</p>
+
+            <div class="stats-cards">
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon primary">
+                        <i class="fa-solid fa-envelopes-bulk"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Scans</h3>
+                        <p id="total-scans-count">0</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon red">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Spam Detected</h3>
+                        <p id="spam-count">0</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-shield-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Safe Emails</h3>
+                        <p id="safe-count">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-box glass-panel">
+                    <h3>Spam vs Safe Ratio</h3>
+                    <canvas id="ratioChart"></canvas>
+                </div>
+                <div class="chart-box glass-panel">
+                    <h3>Scan Activity (Last 7 Days)</h3>
+                    <canvas id="activityChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

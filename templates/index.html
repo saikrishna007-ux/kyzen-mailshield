@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kyzen MailShield - AI Spam Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <nav class="navbar glass-panel">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Kyzen MailShield</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="active"><i class="fa-solid fa-house"></i> Scanner</a>
+            <a href="/admin"><i class="fa-solid fa-chart-pie"></i> Analytics</a>
+            <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="content-wrapper">
+            <!-- Left Side: Input Section -->
+            <section class="input-section glass-panel fade-in">
+                <h2><i class="fa-solid fa-envelope-open-text"></i> Email Analyzer</h2>
+                <p class="subtitle">Detect spam and malicious content with AI</p>
+
+                <div class="form-group">
+                    <label for="email-subject">Subject</label>
+                    <input type="text" id="email-subject" placeholder="Enter email subject...">
+                </div>
+
+                <div class="form-group">
+                    <label for="email-content">Content</label>
+                    <div class="textarea-wrapper">
+                        <textarea id="email-content" rows="8" placeholder="Paste email content here..."></textarea>
+                        <button id="voice-btn" class="icon-btn voice-btn" title="Start Voice Input">
+                            <i class="fa-solid fa-microphone"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="drop-zone" class="drop-zone">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <p>Drag & Drop email text file here</p>
+                    <span>or click to browse</span>
+                    <input type="file" id="file-input" accept=".txt" hidden>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="analyze-btn" class="btn btn-primary">
+                        <i class="fa-solid fa-magnifying-glass"></i> Analyze Email
+                    </button>
+                    <button id="clear-btn" class="btn btn-secondary">
+                        <i class="fa-solid fa-eraser"></i> Clear
+                    </button>
+                    <button id="sample-btn" class="btn btn-outline">
+                        <i class="fa-solid fa-vial"></i> Sample Data
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Side: Results & History Section -->
+            <section class="results-section fade-in delay-1">
+                <!-- Results Card (Hidden initially) -->
+                <div id="result-card" class="glass-panel result-card hidden">
+                    <h3>Analysis Result</h3>
+                    
+                    <div class="result-header">
+                        <div id="prediction-badge" class="badge badge-safe">
+                            <i class="fa-solid fa-check-circle"></i> Not Spam
+                        </div>
+                    </div>
+
+                    <div class="meter-container">
+                        <div class="meter-labels">
+                            <span>Safe</span>
+                            <span>Spam Probability</span>
+                            <span>Spam</span>
+                        </div>
+                        <div class="meter-track">
+                            <div id="probability-fill" class="meter-fill" style="width: 0%;"></div>
+                        </div>
+                        <div id="confidence-text" class="confidence-text">Confidence: 0%</div>
+                    </div>
+
+                    <div id="keywords-container" class="keywords-container hidden">
+                        <h4>Suspicious Keywords Found:</h4>
+                        <div id="keywords-list" class="keywords-list"></div>
+                    </div>
+                </div>
+
+                <!-- History Card -->
+                <div class="glass-panel history-card">
+                    <div class="history-header">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Scans</h3>
+                        <button id="export-btn" class="icon-btn" title="Export as CSV">
+                            <i class="fa-solid fa-file-csv"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table id="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Result</th>
+                                    <th>Confidence</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-body">
+                                <!-- History rows will be injected here via JS -->
+                                <tr class="empty-row"><td colspan="3">No recent scans.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <p>Analyzing with AI...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
